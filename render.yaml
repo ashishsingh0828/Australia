@@ -20,7 +20,7 @@ services:
       - key: SEED_FORCE
         value: "false"
       - key: MONGO_URI
-        value: mongodb+srv://ashishsingh0828_db_user:aj88XpPJzbIddp3m@cluster0.i8fmp7m.mongodb.net/ksdDB?retryWrites=true&w=majority&appName=Cluster0
+        value: mongodb+srv://ashishsingh0828_db_user:aj88XpPJzbIddp3m@cluster0.jfbjbp9.mongodb.net/ksdDB?retryWrites=true&w=majority&appName=Cluster0
       - key: JWT_SECRET
         value: f7e3c9a184b260d8e4f1a59c7b3d2e619483017a4b8c9e2f50d1a7b3c6e9f2a4
       - key: SITES
@@ -32,13 +32,17 @@ services:
       - key: CORS_ORIGINS
         value: "*"
       - key: EMAIL_USER
-        value: ashishsingh0828@gmail.com
+        value: iemarbletraders@gmail.com
       - key: EMAIL_PASS
-        value: abcdefghijklmnop
+        value: lqjjlvgywogbtbxc
+      - key: MAIL_FROM
+        value: KSD Homes <iemarbletraders@gmail.com>
       - key: NOTIFICATION_EMAIL
         value: admin@ksdhomes.com.au
+      - key: ADMIN_RESET_EMAIL
+        value: admin@ksdhomes.com.au
       - key: ADMIN_URL
-        value: https://ksd-australia-site.onrender.com/admin
+        value: https://ksdhomes.com/admin
 
   # KSD website + admin on same host: / and /admin
   - type: web
@@ -46,7 +50,7 @@ services:
     runtime: static
     autoDeployTrigger: commit
     rootDir: .
-    buildCommand: npm install && npm run build && npm --prefix admin install && VITE_BASE=/admin/ VITE_USE_MOCK=false VITE_SITE=australia VITE_API_URL=https://ksd-backend-api.onrender.com VITE_AUSTRALIA_URL=https://ksd-australia-site.onrender.com npm --prefix admin run build && rm -rf dist/admin && mkdir -p dist/admin && cp -R admin/dist/. dist/admin/
+    buildCommand: npm install && npm run build && npm --prefix admin install && VITE_BASE=/admin/ VITE_USE_MOCK=false VITE_SITE=australia VITE_API_URL=https://ksd-backend-api.onrender.com VITE_AUSTRALIA_URL=https://ksdhomes.com npm --prefix admin run build && rm -rf dist/admin && mkdir -p dist/admin && cp -R admin/dist/. dist/admin/
     staticPublishPath: dist
     routes:
       - type: rewrite

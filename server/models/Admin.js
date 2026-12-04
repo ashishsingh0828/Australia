@@ -32,9 +32,11 @@ Admin.ensure = async () => {
     if (!existing) {
       await Admin.create({ email, passwordHash });
       console.log(`Admin account created  →  ${email}`);
-    } else {
+    } else if (String(process.env.ADMIN_PASSWORD_SYNC || "").toLowerCase() === "true") {
       existing.passwordHash = passwordHash;
       await existing.save();
+      console.log(`Admin password synced from env  →  ${email}`);
+    } else {
       console.log(`Admin account ready  →  ${email}`);
     }
   }

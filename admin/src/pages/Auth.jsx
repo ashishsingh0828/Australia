@@ -64,10 +64,10 @@ export function Login() {
         {MOCK && <div className="note"><Icon n="info" size={16} /> Demo login: <b>admin@marble.com</b> / <b>admin123</b></div>}
         {err && <div className="alert">{err}</div>}
         <label className="fld">
-          <span className="fld-label">Username</span>
+          <span className="fld-label">Username or email</span>
           <span className="input-icon">
             <Icon n="mail" size={17} />
-            <input type="text" required autoComplete="username" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} placeholder="Admin" />
+            <input type="text" required autoComplete="username" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} placeholder="admin@ksdhomes.com.au" />
           </span>
         </label>
         <PasswordInput label="Password" value={f.password} onChange={(v) => setF({ ...f, password: v })} autoComplete="current-password" />
@@ -98,11 +98,11 @@ export function ForgotPassword() {
   };
 
   return (
-    <Shell title="Forgot password?" subtitle="Enter your email and we’ll send you a reset link.">
+    <Shell title="Forgot password?" subtitle="Enter the KSD admin email. We’ll send a reset link to admin@ksdhomes.com.au.">
       {done ? (
         <div className="stack">
           <div className="success"><Icon n="check" size={18} /> {done.message}</div>
-          <p className="muted small">Check your inbox (and spam folder). The link expires after a short time.</p>
+          <p className="muted small">Check admin@ksdhomes.com.au (and spam). The link opens on this admin panel and expires after 30 minutes.</p>
           {done.demoLink && <Link className="btn ghost" to={done.demoLink}>Demo: open the reset page</Link>}
           <Link to="/login" className="link center"><Icon n="left" size={14} /> Back to login</Link>
         </div>
@@ -110,10 +110,10 @@ export function ForgotPassword() {
         <form onSubmit={submit} className="stack">
           {err && <div className="alert">{err}</div>}
           <label className="fld">
-            <span className="fld-label">Email</span>
+            <span className="fld-label">Admin email</span>
             <span className="input-icon">
               <Icon n="mail" size={17} />
-              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+              <input type="text" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@ksdhomes.com.au" />
             </span>
           </label>
           <button className="btn lg" disabled={busy}>{busy ? "Sending…" : "Send reset link"}</button>
