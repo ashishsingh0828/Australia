@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useApi, youtubeId } from "../../api";
-import { homeBySlug, mergeHomes, cleanText, imgKey, spaceOf } from "../../data/homes";
+import { homeBySlug, mergeHomes, cleanText, imgKey, spaceOf, SLUG_ALIASES } from "../../data/homes";
 import Breadcrumb from "../Breadcrumb/Breadcrumb";
 import "./ProjectDetails.css";
 
@@ -128,11 +128,11 @@ export default function ProjectDetails() {
   useLayoutEffect(() => setReady(true), []);
 
   const { slug } = useParams();
-  const lookup = slug === "sharma-residence" ? "residence" : slug;
+  const lookup = SLUG_ALIASES[slug] || slug;
   const { data } = useApi(lookup ? `/projects/${lookup}` : null);
   const { data: list } = useApi("/projects");
   const home = homeBySlug(lookup, data);
-  if (slug === "sharma-residence") return <Navigate to="/projects/residence" replace />;
+  if (SLUG_ALIASES[slug]) return <Navigate to={`/projects/${lookup}`} replace />;
 
   const homes = mergeHomes(list);
   const currentIndex = homes.findIndex((item) => item.slug === home.slug);

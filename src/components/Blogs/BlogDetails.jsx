@@ -1,26 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useApi, siteImage, fmtDate, paras, lines, splitTags } from "../../api";
+import { BLOG_POSTS } from "../../data/blogs";
 import "./BlogDetails.css";
 
-const FALLBACK_BLOG = {
-  title: "Architectural Marble Trends Transforming Modern Australian Waterfront Homes",
-  author: "KSD Homes Design Editorial",
-  date: "October 10, 2026",
-  category: "Architectural Trends",
-  tags: "Luxury Home Build, Natural Stone, Australian Architecture",
-  heroImage: "/images/ksd-stone-27.jpg",
-  image2: "/images/ksd-stone-03.jpg",
-  image3: "/images/ksd-stone-09.jpg",
-  paragraphs: [
-    "From Sydney's iconic harbour foreshores to the expansive coastal estates of Byron Bay and Melbourne's elite inner suburbs, luxury Australian residential architecture is undergoing a profound evolution. Natural stone has transcended purely functional flooring to become the primary artistic centerpiece of the modern home.",
-    "Today's discerning Australian homeowners and architects are demanding monolithic Calacatta waterfall kitchen islands, continuous bookmatched living room statement walls, and seamless indoor-to-outdoor transitions using slip-resistant honed limestone and travertine.",
-    "At KSD Homes, our direct quarry selection process guarantees that every slab imported into Australia meets exacting criteria for density, crystalline purity, and striking vein geometry suited to our unique natural light.",
-  ],
-  quote: "Natural stone possesses an authentic permanence and organic elegance that engineered materials simply cannot replicate in luxury Australian living.",
-  conclusion: "Whether embarking on a full custom architectural build or a transformative master interior renovation, partnering with master builders and stonemasons ensures an enduring architectural heirloom.",
+/* shown while the API wakes up: the matching post, never another subject */
+const fallbackFor = (slug) => {
+  const p = BLOG_POSTS.find((item) => item.slug === slug) || BLOG_POSTS[0];
+  return {
+    title: p.title,
+    author: p.author,
+    date: fmtDate(p.date),
+    category: p.category,
+    tags: p.tags,
+    heroImage: p.heroImage,
+    image2: p.galleryA,
+    image3: p.galleryB,
+    paragraphs: [p.introText, p.secondText],
+    quote: p.excerpt,
+    conclusion: p.approachItems.split("\n").join(" \u00b7 "),
+  };
 };
-
 const FALLBACK_CATEGORIES = [
   { id: 1, name: "Design Trends", count: "01" },
   { id: 2, name: "Kitchen Design", count: "01" },
@@ -39,26 +39,8 @@ const FALLBACK_SIDEBAR_TAGS = [
 ];
 
 const FALLBACK_POST_TAGS = [
-  { id: 1, name: "Luxury Home Build" },
-  { id: 2, name: "Natural Stone", active: true },
-  { id: 3, name: "Australian Architecture" },
-];
-
-const INITIAL_COMMENTS = [
-  {
-    id: 1,
-    name: "Lachlan Mitchell",
-    date: "October 08, 2026 at 11:20 am",
-    avatar: "/images/logo/logo.jpeg",
-    text: "The bookmatched marble feature wall installed in our Mosman residence by KSD Homes is an absolute work of art. The vein alignment across the staircase is perfection.",
-  },
-  {
-    id: 2,
-    name: "Sophie Henderson",
-    date: "October 09, 2026 at 3:45 pm",
-    avatar: "/images/logo/logo.jpeg",
-    text: "Exceptional quality stone and seamless execution. The mitered edges on our 4-metre kitchen island are flawless.",
-  },
+  { id: 1, name: "KSD Homes", active: true },
+  { id: 2, name: "Perth" },
 ];
 
 const INITIAL_FORM = { name: "", email: "", message: "" };
@@ -143,7 +125,7 @@ function BlogDetails() {
   const allBlogs = useApi("/blogs");
   const [search, setSearch] = useState("");
   const [searchTerm, setSearchTerm] = useState(""); // debounced value sent to the backend
-  const [comments, setComments] = useState(INITIAL_COMMENTS);
+  const [comments, setComments] = useState([]);
   const [form, setForm] = useState(INITIAL_FORM);
   const messageRef = useRef(null);
 
@@ -183,6 +165,8 @@ function BlogDetails() {
     setSearchTerm("");
   };
 
+  const fallbackBlog = fallbackFor(slug);
+
   const parsedParagraphs = data
     ? (data.introText || data.secondText
         ? [data.introText, data.secondText].filter(Boolean)
@@ -190,8 +174,8 @@ function BlogDetails() {
             ? paras(data.paragraphs)
             : (data.content
                 ? paras(data.content)
-                : (data.description ? [data.description] : FALLBACK_BLOG.paragraphs))))
-    : FALLBACK_BLOG.paragraphs;
+                : (data.description ? [data.description] : fallbackBlog.paragraphs))))
+    : fallbackBlog.paragraphs;
 
   const post = data ? {
     title: data.title,
@@ -199,13 +183,13 @@ function BlogDetails() {
     date: fmtDate(data.publishedAt || data.date || data.createdAt || new Date()),
     category: data.category || "Architecture",
     tags: splitTags(data.tags),
-    heroImage: siteImage(data.heroImage, siteImage(data.image, FALLBACK_BLOG.heroImage)),
-    image2: siteImage(data.galleryA, siteImage(data.gallery?.[0], FALLBACK_BLOG.image2)),
-    image3: siteImage(data.galleryB, siteImage(data.gallery?.[1], FALLBACK_BLOG.image3)),
+    heroImage: siteImage(data.heroImage, siteImage(data.image, fallbackBlog.heroImage)),
+    image2: siteImage(data.galleryA, siteImage(data.gallery?.[0], fallbackBlog.image2)),
+    image3: siteImage(data.galleryB, siteImage(data.gallery?.[1], fallbackBlog.image3)),
     paragraphs: parsedParagraphs,
-    quote: data.excerpt || data.quote || FALLBACK_BLOG.quote,
-    conclusion: data.conclusion || lines(data.approachItems).join(" · ") || data.secondHeading || FALLBACK_BLOG.conclusion,
-  } : { ...FALLBACK_BLOG, tags: splitTags(FALLBACK_BLOG.tags) };
+    quote: data.excerpt || data.quote || fallbackBlog.quote,
+    conclusion: data.conclusion || lines(data.approachItems).join(" · ") || data.secondHeading || fallbackBlog.conclusion,
+  } : { ...fallbackBlog, tags: splitTags(fallbackBlog.tags) };
 
   const blogList = Array.isArray(allBlogs.data) ? allBlogs.data : [];
   const categories = useMemo(() => {
@@ -407,12 +391,12 @@ function BlogDetails() {
                 <div className="bd-group-img">
                   <Reveal variant="left" delay={0.1}>
                     <div className="bd-details-image bd-zoom">
-                      <img src={post.image2} alt="KSD Homes Australian Stone Project 1" loading="lazy" />
+                      <img src={post.image2} alt={post.title} loading="lazy" />
                     </div>
                   </Reveal>
                   <Reveal variant="right" delay={0.25}>
                     <div className="bd-details-image bd-zoom">
-                      <img src={post.image3} alt="KSD Homes Australian Stone Project 2" loading="lazy" />
+                      <img src={post.image3} alt={post.title} loading="lazy" />
                     </div>
                   </Reveal>
                 </div>
@@ -441,7 +425,7 @@ function BlogDetails() {
               </div>
             </Reveal>
 
-            <div className="bd-comments">
+            {comments.length > 0 && <div className="bd-comments">
               <Reveal variant="up" className="bd-comments-heading">
                 <h3>{String(comments.length).padStart(2, "0")} Comments</h3>
               </Reveal>
@@ -461,7 +445,7 @@ function BlogDetails() {
                   </div>
                 </Reveal>
               ))}
-            </div>
+            </div>}
 
             <div className="bd-comment-form">
               <Reveal as="h3" variant="up" delay={0.05} className="bd-form-title">

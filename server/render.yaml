@@ -42,7 +42,7 @@ services:
       - key: ADMIN_RESET_EMAIL
         value: admin@ksdhomes.com.au
       - key: ADMIN_URL
-        value: https://ksdhomes.com/admin
+        value: https://ksdhomes.com.au/admin
 
   # KSD website + admin on same host: / and /admin
   - type: web
@@ -50,7 +50,7 @@ services:
     runtime: static
     autoDeployTrigger: commit
     rootDir: .
-    buildCommand: npm install && npm run build && npm --prefix admin install && VITE_BASE=/admin/ VITE_USE_MOCK=false VITE_SITE=australia VITE_API_URL=https://ksd-backend-api.onrender.com VITE_AUSTRALIA_URL=https://ksdhomes.com npm --prefix admin run build && rm -rf dist/admin && mkdir -p dist/admin && cp -R admin/dist/. dist/admin/
+    buildCommand: npm install && npm run build && npm --prefix admin install && VITE_BASE=/admin/ VITE_USE_MOCK=false VITE_SITE=australia VITE_API_URL=https://ksd-backend-api.onrender.com VITE_AUSTRALIA_URL=http://ksdhomes.com.au/ npm --prefix admin run build && rm -rf dist/admin && mkdir -p dist/admin && cp -R admin/dist/. dist/admin/
     staticPublishPath: dist
     routes:
       - type: rewrite

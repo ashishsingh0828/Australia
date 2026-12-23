@@ -23,7 +23,7 @@ export const JOURNEY_STEPS = [
     num: "03",
     title: "Statutory Approvals",
     kicker: "Permits, Engineering & Fixed Pricing",
-    image: IMG.elevFront,
+    image: IMG.planUpper,
     text: "We manage Development Approvals, engineering, energy compliance assessments, and local council building permits, and provide a transparent, fixed-price contract.",
   },
   {

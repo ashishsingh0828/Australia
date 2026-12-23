@@ -14,7 +14,7 @@ const INTERIOR_SERVICES = [
     num: "01",
     title: "Architectural Design & Planning",
     desc: "Site-responsive home design shaped around your block's orientation, slope, and council R-Codes, resolved before construction begins.",
-    img: "/Image/projects/interior/australia-01.jpg",
+    img: "/Image/banner1.jpeg",
     link: "/services/architecture-design",
     icon: (
       <Icon>
@@ -58,7 +58,7 @@ const INTERIOR_SERVICES = [
     num: "04",
     title: "Licensed Boutique Building",
     desc: "Quality bespoke construction backed by over 28 years of combined industry experience across Western Australia.",
-    img: "/Image/projects/interior/singapore-01.jpg",
+    img: "/Image/banner2.jpeg",
     link: "/services/licensed-boutique-building",
     icon: (
       <Icon>
@@ -87,7 +87,7 @@ const INTERIOR_SERVICES = [
     num: "06",
     title: "Materials & Finishes",
     desc: "Natural stone, quality timbers, and carefully chosen finishes, selected for durability, thermal performance, and how they handle light.",
-    img: "/Image/projects/interior/sydney-03.jpg",
+    img: "/Image/projects/interior/australia-05.jpg",
     link: "/services/materials-finishes",
     icon: (
       <Icon>
